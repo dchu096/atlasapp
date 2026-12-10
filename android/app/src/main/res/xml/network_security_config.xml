@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Production traffic must be HTTPS. The panel's session cookies and Bearer
+  tokens are meaningless over plaintext, and a captive-portal downgrade would
+  hand them to whoever owns the network, so cleartext is denied everywhere.
+
+  Debug builds additionally trust user-installed CAs, which is what makes
+  pointing the app at a local panel with a self-signed certificate, or
+  inspecting traffic through a proxy, possible during development. Release
+  builds trust the system store only.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user"/>
+            <certificates src="system"/>
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

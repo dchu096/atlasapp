@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Atlas mark, taken from resources/js/Components/AtlasLogo.vue in the panel
+  (64x64 viewBox, fill #2DD4BF). A VectorDrawable keeps the launcher icon crisp
+  at every density instead of shipping pre-rendered PNGs.
+
+  The path's bounding box is x 10..54, y 6..56, so centering means aiming the
+  bbox centre (32, 31) at the viewport centre (54, 54), not assuming the path
+  fills the whole 64-unit box. Scale 1.03 keeps the mark inside the adaptive
+  icon's 66dp safe zone.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.03"
+        android:scaleY="1.03"
+        android:translateX="21.04"
+        android:translateY="22.07">
+        <path
+            android:fillColor="#2DD4BF"
+            android:pathData="M32,6 L54,56 L44,56 L38.5,42 L25.5,42 L20,56 L10,56 Z" />
+    </group>
+</vector>
